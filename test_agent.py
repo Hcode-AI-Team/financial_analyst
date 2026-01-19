@@ -93,7 +93,8 @@ def test_invalid_ticker():
 def main():
     """Executa todos os testes."""
     # Carregar variáveis de ambiente
-    load_dotenv()
+    # override=True força o uso do .env mesmo se houver variável de ambiente do sistema
+    load_dotenv(override=True)
     
     # Verificar API key
     if not os.getenv("OPENAI_API_KEY"):

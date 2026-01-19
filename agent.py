@@ -24,6 +24,10 @@ from langchain_openai import ChatOpenAI
 from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 from langchain_core.messages import HumanMessage, AIMessage, ToolMessage
 from tools import stock_price_tool
+from dotenv import load_dotenv
+
+# Forçar carregamento do .env com override=True
+load_dotenv(override=True)
 
 
 # Configuração do modelo LLM

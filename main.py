@@ -85,7 +85,8 @@ def run_cli():
     5. Exibe logs de execução e resposta final
     """
     # Carregar variáveis de ambiente (OPENAI_API_KEY)
-    load_dotenv()
+    # override=True força o uso do .env mesmo se houver variável de ambiente do sistema
+    load_dotenv(override=True)
     
     # Verificar se a API key está configurada
     if not os.getenv("OPENAI_API_KEY"):
