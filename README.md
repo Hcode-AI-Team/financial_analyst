@@ -24,9 +24,28 @@ financial_analyst/
 ├── tools.py            # Definição de ferramentas LangChain
 ├── agent.py            # Lógica do agente ReAct
 ├── main.py             # Interface CLI
+├── test_agent.py       # Suite de testes
+├── setup.py            # Script de setup
 ├── requirements.txt    # Dependências Python
-└── .env.example        # Template de configuração
+├── env.example         # Template de configuração
+└── docs/               # Documentação completa
+    ├── INDEX.md        # Índice de navegação
+    ├── QUICK_START.md  # Guia de início rápido
+    ├── INSTRUCOES.md   # Manual detalhado
+    └── ARQUITETURA.md  # Documentação técnica
 ```
+
+---
+
+## 📚 Documentação Completa
+
+Para aprender mais sobre o projeto, consulte a documentação na pasta [`docs/`](docs/):
+
+- **[docs/INDEX.md](docs/INDEX.md)** - Índice completo de navegação
+- **[docs/QUICK_START.md](docs/QUICK_START.md)** - Início rápido (3 comandos)
+- **[docs/INSTRUCOES.md](docs/INSTRUCOES.md)** - Manual passo a passo detalhado
+- **[docs/ARQUITETURA.md](docs/ARQUITETURA.md)** - Documentação técnica completa
+- **[docs/ESTRUTURA_PROJETO.txt](docs/ESTRUTURA_PROJETO.txt)** - Mapa visual do projeto
 
 ---
 

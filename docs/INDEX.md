@@ -20,7 +20,7 @@ Novo no projeto? Comece aqui:
 
 ### Para Usuários
 
-- **[README.md](README.md)** - Visão geral do projeto
+- **[README.md](../README.md)** - Visão geral do projeto
   - O que é o projeto
   - Como instalar
   - Como usar
@@ -45,11 +45,11 @@ Novo no projeto? Comece aqui:
   - Padrão ReAct explicado
   - Como estender o projeto
 
-- **[RESUMO_EXECUTIVO.md](RESUMO_EXECUTIVO.md)** - Visão executiva
-  - Métricas do projeto
+- **[ESTRUTURA_PROJETO.txt](ESTRUTURA_PROJETO.txt)** - Mapa visual
+  - Estrutura de arquivos
+  - Fluxo de dados
   - Stack tecnológico
-  - Requisitos atendidos
-  - Roadmap futuro
+  - Métricas do projeto
 
 ---
 
@@ -59,25 +59,25 @@ Novo no projeto? Comece aqui:
 
 | Arquivo | Descrição | Linhas |
 |---------|-----------|--------|
-| **[market_mock.py](market_mock.py)** | Simulação de dados de mercado | ~50 |
-| **[tools.py](tools.py)** | Definição de ferramentas LangChain | ~60 |
-| **[agent.py](agent.py)** | Lógica do agente (cérebro ReAct) | ~150 |
-| **[main.py](main.py)** | Interface CLI interativa | ~130 |
+| **[market_mock.py](../market_mock.py)** | Simulação de dados de mercado | ~50 |
+| **[tools.py](../tools.py)** | Definição de ferramentas LangChain | ~60 |
+| **[agent.py](../agent.py)** | Lógica do agente (cérebro ReAct) | ~150 |
+| **[main.py](../main.py)** | Interface CLI interativa | ~130 |
 
 ### Scripts Auxiliares
 
 | Arquivo | Descrição |
 |---------|-----------|
-| **[setup.py](setup.py)** | Script de setup automatizado |
-| **[test_agent.py](test_agent.py)** | Suite de testes automatizados |
+| **[setup.py](../setup.py)** | Script de setup automatizado |
+| **[test_agent.py](../test_agent.py)** | Suite de testes automatizados |
 
 ### Configuração
 
 | Arquivo | Descrição |
 |---------|-----------|
-| **[requirements.txt](requirements.txt)** | Dependências Python |
-| **[env.example](env.example)** | Template de configuração |
-| **[.gitignore](.gitignore)** | Arquivos ignorados pelo Git |
+| **[requirements.txt](../requirements.txt)** | Dependências Python |
+| **[env.example](../env.example)** | Template de configuração |
+| **[.gitignore](../.gitignore)** | Arquivos ignorados pelo Git |
 
 ---
 
@@ -95,8 +95,8 @@ Novo no projeto? Comece aqui:
 
 ### "Quero modificar/estender"
 1. [ARQUITETURA.md](ARQUITETURA.md) - Seção "Extensibilidade"
-2. [agent.py](agent.py) - Veja como adicionar tools
-3. [test_agent.py](test_agent.py) - Teste suas mudanças
+2. [agent.py](../agent.py) - Veja como adicionar tools
+3. [test_agent.py](../test_agent.py) - Teste suas mudanças
 
 ### "Preciso resolver um problema"
 1. [INSTRUCOES.md](INSTRUCOES.md) - Seção "Resolução de Problemas"
