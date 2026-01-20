@@ -1,173 +1,181 @@
-# 🤖 O Analista Júnior
+# O Analista Junior
 
-**Agente Cognitivo Financeiro com Padrão ReAct**
+**Agente Cognitivo Financeiro com Padrao ReAct**
 
-Projeto educacional do Bootcamp de GenAI para Cientistas de Dados do setor financeiro. Este agente demonstra como construir um assistente inteligente capaz de consultar dados em tempo real e responder perguntas de forma autônoma.
-
----
-
-## 📚 Conceitos Abordados
-
-- **Padrão ReAct** (Reasoning + Acting): O agente decide autonomamente quando usar ferramentas
-- **Tool Calling**: Integração de ferramentas externas com LLMs
-- **LangChain Moderno**: Uso de `bind_tools()` e LCEL (não usa classes legadas)
-- **Type Safety**: Validação rigorosa com Pydantic
-- **Arquitetura Modular**: Código limpo e educacional
+Projeto educacional do Bootcamp FIAP + Itau de GenAI. Este agente demonstra as melhores praticas de arquitetura para construcao de agentes de IA.
 
 ---
 
-## 🏗️ Arquitetura
+## Arquitetura
+
+O projeto segue principios de **Clean Architecture** e **Separacao de Responsabilidades**:
 
 ```
 financial_analyst/
-├── market_mock.py      # Simulação de API de mercado
-├── tools.py            # Definição de ferramentas LangChain
-├── agent.py            # Lógica do agente ReAct
-├── main.py             # Interface CLI
-├── test_agent.py       # Suite de testes
-├── setup.py            # Script de setup
-├── requirements.txt    # Dependências Python
-├── env.example         # Template de configuração
-└── docs/               # Documentação completa
-    ├── INDEX.md        # Índice de navegação
-    ├── QUICK_START.md  # Guia de início rápido
-    ├── INSTRUCOES.md   # Manual detalhado
-    └── ARQUITETURA.md  # Documentação técnica
+├── core/                    # Cerebro do agente
+│   ├── agent.py             # Loop ReAct (logica principal)
+│   ├── memory.py            # Gerenciamento de memoria
+│   └── config.py            # Configuracoes centralizadas
+│
+├── domain/                  # Dominio de negocios
+│   ├── market_data.py       # Dados mockados do mercado
+│   └── tools.py             # Ferramentas LangChain
+│
+├── prompts/                 # Prompts versionados
+│   └── system_prompt.txt    # Prompt do sistema (editavel)
+│
+├── adapters/                # Interfaces de entrada
+│   └── cli.py               # Interface de linha de comando
+│
+├── common/                  # Codigo compartilhado
+│   ├── exceptions.py        # Excecoes customizadas
+│   └── types.py             # Tipos e dataclasses
+│
+├── tests/                   # Testes organizados
+│   ├── test_market_data.py
+│   ├── test_memory.py
+│   └── test_tools.py
+│
+├── main.py                  # Ponto de entrada (3 linhas!)
+├── requirements.txt
+└── env.example
 ```
 
 ---
 
-## 📚 Documentação Completa
+## Principios de Arquitetura
 
-Para aprender mais sobre o projeto, consulte a documentação na pasta [`docs/`](docs/):
-
-- **[docs/INDEX.md](docs/INDEX.md)** - Índice completo de navegação
-- **[docs/QUICK_START.md](docs/QUICK_START.md)** - Início rápido (3 comandos)
-- **[docs/INSTRUCOES.md](docs/INSTRUCOES.md)** - Manual passo a passo detalhado
-- **[docs/ARQUITETURA.md](docs/ARQUITETURA.md)** - Documentação técnica completa
-- **[docs/ESTRUTURA_PROJETO.txt](docs/ESTRUTURA_PROJETO.txt)** - Mapa visual do projeto
+| Principio | Aplicacao |
+|-----------|-----------|
+| **Single Responsibility** | Cada modulo tem uma unica funcao |
+| **Prompts Externalizados** | Prompt em arquivo .txt, facil de versionar |
+| **Configuracao Centralizada** | Um unico lugar (config.py + .env) |
+| **Tipos Explicitos** | Dataclasses ao inves de dicts |
+| **Excecoes Hierarquicas** | Tratamento granular de erros |
+| **Adapters Desacoplados** | CLI separado da logica core |
 
 ---
 
-## 🚀 Instalação e Execução
-
-### 1️⃣ Pré-requisitos
-
-- Python 3.10 ou superior
-- Chave de API da OpenAI
-
-### 2️⃣ Instalação
+## Instalacao
 
 ```bash
-# Clonar o repositório (ou navegar até a pasta do projeto)
-cd financial_analyst
-
-# Criar ambiente virtual (recomendado)
+# Ambiente virtual
 python -m venv venv
+source venv/bin/activate  # Linux/Mac
+venv\Scripts\activate     # Windows
 
-# Ativar ambiente virtual
-# Windows:
-venv\Scripts\activate
-# Linux/Mac:
-source venv/bin/activate
-
-# Instalar dependências
+# Dependencias
 pip install -r requirements.txt
+
+# Configuracao
+cp env.example .env
+# Edite .env e adicione sua OPENAI_API_KEY
 ```
 
-### 3️⃣ Configuração
+---
+
+## Uso
 
 ```bash
-# Copiar arquivo de exemplo
-cp .env.example .env
-
-# Editar .env e adicionar sua chave OpenAI
-# OPENAI_API_KEY=sk-...
-```
-
-### 4️⃣ Executar
-
-```bash
+# Executar o agente
 python main.py
+
+# Rodar testes (sem API)
+python tests/test_market_data.py
+python tests/test_memory.py
+python tests/test_tools.py
 ```
 
 ---
 
-## 💬 Exemplos de Uso
+## Ferramentas Disponiveis
 
-### Consulta de Preços (Usa Tool)
+| Ferramenta | Descricao |
+|------------|-----------|
+| `stock_price_tool` | Consulta preco de uma acao |
+| `compare_stocks_tool` | Compara duas acoes |
+| `market_summary_tool` | Resumo do mercado |
+| `calculate_returns_tool` | Simula investimentos |
+| `list_available_stocks_tool` | Lista acoes disponiveis |
+
+---
+
+## Configuracoes (.env)
+
+| Variavel | Padrao | Descricao |
+|----------|--------|-----------|
+| `OPENAI_API_KEY` | - | Chave da API (obrigatorio) |
+| `OPENAI_MODEL` | gpt-3.5-turbo | Modelo LLM |
+| `OPENAI_TEMPERATURE` | 0 | Criatividade (0-1) |
+| `OPENAI_MAX_RETRIES` | 3 | Tentativas em erro |
+| `OPENAI_TIMEOUT` | 30 | Timeout em segundos |
+| `AGENT_MAX_ITERATIONS` | 5 | Max iteracoes ReAct |
+| `AGENT_MEMORY_MAX_MESSAGES` | 20 | Limite de memoria |
+
+---
+
+## Exemplos
 
 ```
-Você: Quanto está a Petrobras?
+Voce: Quanto esta a Petrobras?
+[ACAO] Usando: stock_price_tool
+  -> Args: {'ticker': 'PETR4'}
+[OBSERVACAO] Dados obtidos
+Analista: O preco da Petrobras (PETR4) e R$ 38,50.
 
-[🧠 PENSANDO] Processando sua pergunta...
-[🔧 AÇÃO] Usando ferramenta: stock_price_tool
-  └─ Argumentos: {'ticker': 'PETR4'}
-[👁️ OBSERVAÇÃO] Resultado: R$ 38.50
-
-🤖 Analista Júnior: O preço atual da Petrobras (PETR4) é R$ 38,50.
-```
-
-### Pergunta de Conhecimento Geral (Sem Tool)
-
-```
-Você: O que é um CDB?
-
-[🧠 PENSANDO] Processando sua pergunta...
-
-🤖 Analista Júnior: CDB significa Certificado de Depósito Bancário. 
-É um título de renda fixa emitido por bancos para captar recursos. 
-Quando você investe em um CDB, está emprestando dinheiro ao banco 
-em troca de juros...
+Voce: Compare com a Vale
+[ACAO] Usando: compare_stocks_tool
+  -> Args: {'ticker1': 'PETR4', 'ticker2': 'VALE3'}
+Analista: [Comparacao detalhada...]
 ```
 
 ---
 
-## 🎓 Objetivo Didático
+## Comandos CLI
 
-Este projeto foi desenvolvido para ensinar:
-
-1. **Como os agentes "pensam"**: Visualize o processo de decisão com logs coloridos
-2. **Tool Calling moderno**: Sem usar classes legadas do LangChain
-3. **Type Safety**: Pydantic garante que o LLM envie os dados corretos
-4. **Padrão ReAct**: Loop manual para entender cada etapa
-
----
-
-## 📦 Ações Disponíveis no Mock
-
-- **PETR4** - Petrobras: R$ 38,50
-- **VALE3** - Vale: R$ 60,20
-- **ITUB4** - Itaú Unibanco: R$ 32,10
-- **BBDC4** - Bradesco: R$ 14,85
-- **WEGE3** - WEG: R$ 42,30
-- **ABEV3** - Ambev: R$ 11,95
+| Comando | Descricao |
+|---------|-----------|
+| `sair` | Encerra |
+| `limpar` | Limpa memoria |
+| `memoria` | Status da memoria |
+| `config` | Mostra configuracoes |
 
 ---
 
-## 🔧 Tecnologias Utilizadas
+## Conceitos Didaticos
 
-- **LangChain Core**: Framework de orquestração
-- **LangChain OpenAI**: Integração com GPT-3.5/GPT-4
-- **Pydantic**: Validação de dados
-- **Python-dotenv**: Gerenciamento de configurações
-
----
-
-## 📝 Próximos Passos (Aulas Futuras)
-
-- **Aula 2**: Memória e múltiplas conversas
-- **Aula 3**: LangGraph para fluxos complexos
-- **Aula 4**: RAG (Retrieval-Augmented Generation)
+1. **Padrao ReAct**: Loop de Reasoning + Acting
+2. **Tool Calling**: LLM decidindo usar ferramentas
+3. **Memoria de Conversacao**: Buffer Memory com limite
+4. **Clean Architecture**: Separacao clara de camadas
+5. **Type Safety**: Pydantic e dataclasses
+6. **Error Handling**: Excecoes hierarquicas
 
 ---
 
-## 👥 Autor
+## Acoes Disponiveis (Mock)
 
-Projeto educacional desenvolvido para o Bootcamp FIAP + Itaú
+| Ticker | Empresa | Setor |
+|--------|---------|-------|
+| PETR4 | Petrobras | Petroleo |
+| VALE3 | Vale | Mineracao |
+| ITUB4 | Itau | Bancos |
+| BBDC4 | Bradesco | Bancos |
+| WEGE3 | WEG | Industria |
+| ABEV3 | Ambev | Bebidas |
+| MGLU3 | Magazine Luiza | Varejo |
+| B3SA3 | B3 | Financeiro |
 
 ---
 
-## 📄 Licença
+## Proximas Aulas
 
-Este é um projeto educacional. Use livremente para aprender! 🚀
+- **Aula 2**: LangGraph para fluxos complexos
+- **Aula 3**: RAG (Retrieval-Augmented Generation)
+- **Aula 4**: Deploy em producao
+
+---
+
+## Licenca
+
+Projeto educacional - Use livremente para aprender!
